@@ -190,6 +190,9 @@ Future<List<Bookmark>> savedStoriesOf(AuthUser user) async => <Bookmark>[
 /// Whether [user] saved the story.
 Future<bool> isSavedBy(AuthUser user, String headlineId) async => (await Bookmark.find(_bookmarkId(user.id, headlineId))) != null;
 
+/// The site's public address, for links written outside a request.
+const String publicSiteUrl = 'https://firstratermedia.sigmadev.digital';
+
 /// `sitemap-news.xml`: every story page kept, newest first.
 String storySitemap(List<Headline> headlines, {required String siteUrl}) {
   final StringBuffer buffer = StringBuffer()
