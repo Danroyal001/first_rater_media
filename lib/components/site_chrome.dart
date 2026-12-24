@@ -43,13 +43,13 @@ Widget _masthead(BuildContext context) {
     to: DVRoutes.index,
     preview: DVLinkPreview.none,
     semanticLabel: 'First Rater Media, top stories',
-    child: DVText('First Rater Media').fontFamily(displayFont).fontSize(narrow ? 34 : 56).lineHeight(1.05).color(palette.ink).tooltip('Top stories'),
+    child: const DVText('First Rater Media').fontFamily(displayFont).fontSize(narrow ? 34 : 56).lineHeight(1.05).color(palette.ink).tooltip('Top stories'),
   );
 
   return DVBox.list(<Widget>[
     DVBox.row(<Widget>[
       DVText(editionDate(DateTime.now())).fontFamily(textFont).fontSize(13).color(palette.muted),
-      if (!narrow) DVText('News and all, read at the source').fontFamily(textFont).fontSize(13).color(palette.muted),
+      if (!narrow) const DVText('News and all, read at the source').fontFamily(textFont).fontSize(13).color(palette.muted),
     ], align: .spaceBetween).paddingOnly(bottom: Space.sm),
     DVBox.row(<Widget>[
       nameplate,
@@ -64,7 +64,7 @@ Widget _masthead(BuildContext context) {
             .tooltip(menuOpen.value ? 'Close the menu' : 'Sections, search and sign in')
             .onTap(() => menuOpen.value = !menuOpen.read()),
     ], align: .spaceBetween, crossAlign: .center),
-    DVBox(const DVText('')).height(3).backgroundColor(palette.accent).paddingOnly(top: Space.md),
+    const DVBox(DVText('')).height(3).backgroundColor(palette.accent).paddingOnly(top: Space.md),
     if (!narrow)
       DVBox.row(<Widget>[
         DVBox.wrapLine(sections, spacing: Space.xl),
@@ -82,13 +82,13 @@ Widget _siteFooter(BuildContext context) {
   final Palette palette = Palette.of(context);
   final bool narrow = isNarrow(context);
   return DVBox.list(<Widget>[
-    DVText('First Rater Media').fontFamily(displayFont).fontSize(26).color(palette.ink),
+    const DVText('First Rater Media').fontFamily(displayFont).fontSize(26).color(palette.ink),
     const BodyText(text: 'Headlines and short summaries from each publisher’s public feed, updated every 15 minutes. Every story is theirs, and opens on their site.', size: 14, muted: true),
-    DVBox.wrapLine(<Widget>[
+    const DVBox.wrapLine(<Widget>[
       RouteLink(label: 'About', to: DVRoutes.about, tooltip: 'What First Rater Media is and where its headlines come from', size: 14),
       RouteLink(label: 'Privacy', to: DVRoutes.privacy, tooltip: 'What First Rater Media keeps about you', size: 14),
       RouteLink(label: 'Terms of use', to: DVRoutes.terms, tooltip: 'The terms of using First Rater Media', size: 14),
-      const OutLink(label: 'A SigmaDev Digital service', url: 'https://sigmadev.digital', tooltip: 'Who runs First Rater Media', size: 14, muted: true),
+      OutLink(label: 'A SigmaDev Digital service', url: 'https://sigmadev.digital', tooltip: 'Who runs First Rater Media', size: 14, muted: true),
     ], spacing: Space.xl, crossAlign: .center),
   ], spacing: Space.sm)
       .maxWidth(pageWidth)

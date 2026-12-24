@@ -10,9 +10,9 @@ class const Layout({super.key, required super.child}) extends DartvelLayout {
   Widget build(BuildContext context) {
     final Palette palette = Palette.of(context);
     return DVBox.list(<Widget>[
-      DVBox(const Masthead()).centered(),
+      const DVBox(Masthead()).centered(),
       DVBox(child).minHeight(MediaQuery.sizeOf(context).height * 0.6),
-      DVBox(const SiteFooter()).centered(),
+      const DVBox(SiteFooter()).centered(),
     ], spacing: 0).backgroundColor(palette.page).scrollable();
   }
 }

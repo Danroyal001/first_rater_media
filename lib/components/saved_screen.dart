@@ -37,7 +37,7 @@ Widget _savedScreen(BuildContext context) {
       if (stories == null && problem.value.isEmpty) const LoadingLine(text: 'Loading your saved stories…'),
       if (stories != null && stories.isEmpty) ...<Widget>[
         const BodyText(text: 'Nothing saved yet. Open a story and choose “Save for later”.', muted: true),
-        RouteLink(label: 'See today’s top stories', to: DVRoutes.index, tooltip: 'The front page'),
+        const RouteLink(label: 'See today’s top stories', to: DVRoutes.index, tooltip: 'The front page'),
       ],
       if (stories != null)
         for (final Bookmark bookmark in stories) SavedRow(bookmark: bookmark, onRemove: () => remove(bookmark)),

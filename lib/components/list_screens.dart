@@ -101,7 +101,7 @@ Widget _sectionScreen(BuildContext context, {required String slug}) {
 Widget _sourceChips(BuildContext context, {required NewsCategory category}) {
   final Palette palette = Palette.of(context);
   return DVBox.wrapLine(<Widget>[
-    DVText('Filter by source').fontFamily(textFont).fontSize(14).fontWeight(.w600).color(palette.muted),
+    const DVText('Filter by source').fontFamily(textFont).fontSize(14).fontWeight(.w600).color(palette.muted),
     for (final FeedSource source in sourcesIn(category))
       DVNavLink(
         to: DVRoutes.source(id: source.id),
@@ -168,6 +168,6 @@ Widget _searchScreen(BuildContext context, {required String query}) {
 Widget _notFound(BuildContext context, {required String what}) => PageColumn(
       children: <Widget>[
         PageTitle(title: 'No such $what', lead: 'It may have moved, or the link is wrong.'),
-        RouteLink(label: 'See today’s top stories', to: DVRoutes.index, tooltip: 'The front page'),
+        const RouteLink(label: 'See today’s top stories', to: DVRoutes.index, tooltip: 'The front page'),
       ],
     );

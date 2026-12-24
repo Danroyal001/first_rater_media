@@ -32,8 +32,8 @@ Widget _articleScreen(BuildContext context, {required String id}) {
   });
 
   if (missing.value) {
-    return PageColumn(maxWidth: 760, children: <Widget>[
-      const PageTitle(title: 'This story is no longer here', lead: 'First Rater Media keeps headlines for a week. Search for it, or see today’s top stories.'),
+    return const PageColumn(maxWidth: 760, children: <Widget>[
+      PageTitle(title: 'This story is no longer here', lead: 'First Rater Media keeps headlines for a week. Search for it, or see today’s top stories.'),
       DVBox.wrapLine(<Widget>[
         RouteLink(label: 'Top stories', to: DVRoutes.index, tooltip: 'The front page'),
         RouteLink(label: 'Search', to: DVRoutes.search, tooltip: 'Search this week’s headlines'),
