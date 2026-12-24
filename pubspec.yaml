@@ -86,6 +86,12 @@ dartvel:
     siteName: First Rater Media
     defaultTitle: First Rater Media
     defaultDescription: Nigerian and world headlines in one place, from Premium Times, Punch, Channels TV, BBC News, The Guardian, Al Jazeera, TechCabal and more. Every story links to the publisher.
+    sitemap:
+      exclude:
+        - /forgot-password
+        - /reset-password
+        - /verify-email
+        - /saved
   pwa:
     icon: assets/icon.png
     name: First Rater Media

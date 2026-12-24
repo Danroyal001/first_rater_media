@@ -54,6 +54,7 @@ Widget _savedRow(BuildContext context, {required Bookmark bookmark, required Voi
       to: DVRoutes.article(id: bookmark.headlineId),
       preview: DVLinkPreview.none,
       semanticLabel: bookmark.title,
+      padding: const EdgeInsets.symmetric(vertical: 2),
       child: DVText(bookmark.title).semanticHeading(2).fontFamily(textFont).fontSize(19).fontWeight(.w700).lineHeight(1.3).color(palette.ink).tooltip('Open this story'),
     ),
     if (bookmark.summary.isNotEmpty) DVText(bookmark.summary).maxWidth(720).fontFamily(textFont).fontSize(15).lineHeight(1.5).color(palette.muted),

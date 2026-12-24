@@ -119,16 +119,19 @@ Widget _primaryButton(BuildContext context, {required String label, required Str
 @DVFunctionalWidget()
 Widget _quietButton(BuildContext context, {required String label, required String tooltip, required VoidCallback onTap, Color? color, bool outlined = true}) {
   final Palette palette = Palette.of(context);
-  final DVText text = DVText(label)
+  // onTap comes last in the chain: modifiers applied after it wrap the tap
+  // region, and its button semantics then swallowed the text around it.
+  return DVText(label)
       .fontFamily(textFont)
       .fontSize(15)
       .fontWeight(.w600)
       .color(color ?? palette.accent)
       .paddingSymmetric(horizontal: Space.lg, vertical: Space.md)
+      .border(Border.all(color: outlined ? palette.rule : const Color(0x00000000)))
+      .rounded(6)
       .minimumTapTarget()
       .tooltip(tooltip)
       .onTap(onTap);
-  return outlined ? text.border(Border.all(color: palette.rule)).rounded(6) : text;
 }
 
 /// A link to another page of the app.

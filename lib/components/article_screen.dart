@@ -63,6 +63,7 @@ Widget _articleScreen(BuildContext context, {required String id}) {
           to: DVRoutes.source(id: headline.sourceId),
           preview: DVLinkPreview.none,
           semanticLabel: 'More from ${headline.sourceName}',
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: DVText(headline.sourceName).fontFamily(textFont).fontSize(15).fontWeight(.w700).color(palette.ink).decoration(TextDecoration.underline).tooltip('More from ${headline.sourceName}'),
         ),
         DVText(fullDate(headline.publishedAt)).fontFamily(textFont).fontSize(15).color(palette.muted),
@@ -72,6 +73,7 @@ Widget _articleScreen(BuildContext context, {required String id}) {
         DVNavLink.external(
           headline.link,
           semanticLabel: 'Read at ${headline.sourceName}',
+          padding: EdgeInsets.zero,
           child: DVText('Read at ${headline.sourceName}')
               .fontFamily(textFont)
               .fontSize(17)
@@ -152,5 +154,5 @@ Widget _saveButton(BuildContext context, {required String headlineId}) {
       onTap: busy.value ? () {} : toggle,
     ),
     if (message.value.isNotEmpty) DVText(message.value).fontFamily(textFont).fontSize(14).color(Palette.of(context).muted).semanticRole('status'),
-  ], spacing: Space.xs);
+  ], spacing: Space.xs, crossAlign: .start);
 }

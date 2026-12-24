@@ -192,19 +192,3 @@ Future<bool> isSavedBy(AuthUser user, String headlineId) async => (await Bookmar
 
 /// The site's public address, for links written outside a request.
 const String publicSiteUrl = 'https://firstratermedia.sigmadev.digital';
-
-/// `sitemap-news.xml`: every story page kept, newest first.
-String storySitemap(List<Headline> headlines, {required String siteUrl}) {
-  final StringBuffer buffer = StringBuffer()
-    ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
-    ..writeln('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-  for (final Headline headline in headlines) {
-    buffer
-      ..writeln('  <url>')
-      ..writeln('    <loc>$siteUrl/article/${headline.id}</loc>')
-      ..writeln('    <lastmod>${headline.publishedAt.toUtc().toIso8601String().split('.').first}Z</lastmod>')
-      ..writeln('  </url>');
-  }
-  buffer.writeln('</urlset>');
-  return buffer.toString();
-}

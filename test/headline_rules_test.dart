@@ -43,6 +43,11 @@ void main() {
       expect(cut, isNot(contains('headli…')));
     });
 
+    test('a trailing "Read More: <link>" is taken off', () {
+      expect(cleanSummary('Sokoto Governor urges residents to vote. Read More: https://punchng.com/2027-sokoto-gov/'), 'Sokoto Governor urges residents to vote.');
+      expect(cleanSummary('The minister spoke. Read more at https://example.org/story'), 'The minister spoke.');
+    });
+
     test('nothing in gives nothing out', () {
       expect(cleanSummary(''), '');
       expect(cleanSummary('   <br/>  '), '');

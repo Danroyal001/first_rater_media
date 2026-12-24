@@ -43,6 +43,7 @@ Widget _masthead(BuildContext context) {
     to: DVRoutes.index,
     preview: DVLinkPreview.none,
     semanticLabel: 'First Rater Media, top stories',
+    padding: const EdgeInsets.symmetric(vertical: 2),
     child: const DVText('First Rater Media').fontFamily(displayFont).fontSize(narrow ? 34 : 56).lineHeight(1.05).color(palette.ink).tooltip('Top stories'),
   );
 

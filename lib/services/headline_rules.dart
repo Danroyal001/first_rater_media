@@ -81,6 +81,7 @@ String cleanSummary(String html) {
   String text = html.replaceAll(RegExp(r'<p>\s*The post .*?appeared first on .*?</p>', caseSensitive: false, dotAll: true), ' ');
   text = plainText(text);
   text = text.replaceAll(RegExp(r'The post .*? appeared first on [^.]*\.?$', dotAll: true), '');
+  text = text.replaceAll(RegExp(r"\s*Read more( at)?:?\s*https?://\S+\s*$", caseSensitive: false), "");
   text = text.replaceAll(RegExp(r'\[(…|\.\.\.)\]'), '').replaceAll(RegExp(r'\s*(Continue reading|Read more)\.*…?\s*$', caseSensitive: false), '');
   text = text.replaceAll(RegExp(r'\s+'), ' ').trim();
   if (text.length <= summaryLimit) return text;

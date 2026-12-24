@@ -60,6 +60,14 @@ void main() {
     expect(find.text('Nigeria'), findsOneWidget);
   });
 
+  testWidgets('a quiet button is its own button and leaves the text around it alone', (WidgetTester tester) async {
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    await show(tester, DVBox.list(<Widget>[const BodyText(text: '24 Dec 2026, 21:09 WAT'), QuietButton(label: 'Save for later', tooltip: 'Keep this story', onTap: () {})], spacing: 8));
+    expect(tester.getSemantics(find.text('24 Dec 2026, 21:09 WAT')).flagsCollection.isButton, isFalse);
+    expect(find.bySemanticsLabel(RegExp('Save for later')), findsOneWidget);
+    semantics.dispose();
+  });
+
   testWidgets('the footer links to about, privacy and terms', (WidgetTester tester) async {
     await show(tester, const SiteFooter());
     expect(find.text('About'), findsOneWidget);

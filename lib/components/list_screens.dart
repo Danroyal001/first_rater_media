@@ -24,6 +24,7 @@ Widget _storyRow(BuildContext context, {required Headline story, bool lead = fal
       to: DVRoutes.article(id: story.id),
       preview: DVLinkPreview.none,
       semanticLabel: story.title,
+      padding: const EdgeInsets.symmetric(vertical: 2),
       child: DVText(story.title)
           .semanticHeading(lead ? 2 : 3)
           .fontFamily(lead ? displayFont : textFont)
