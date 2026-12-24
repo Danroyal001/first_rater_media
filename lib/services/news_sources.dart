@@ -33,7 +33,7 @@ NewsCategory? categoryFromSlug(String slug) {
 
 /// One public RSS or Atom feed and the publisher behind it.
 class FeedSource {
-  const FeedSource({required this.id, required this.name, required this.category, required this.feedUrl, required this.homepage, this.clockCorrection = Duration.zero});
+  const FeedSource({required this.id, required this.name, required this.category, required this.feedUrl, required this.homepage, this.clockCorrection = .zero});
 
   /// Short and URL-safe: `/source/premium-times`.
   final String id;

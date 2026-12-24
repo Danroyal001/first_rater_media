@@ -107,7 +107,7 @@ DateTime? parseFeedDate(String text) {
   if (year < 100) year += 2000;
   final DateTime local = DateTime.utc(year, month, int.parse(match.group(1)!), int.parse(match.group(4)!), int.parse(match.group(5)!), int.parse(match.group(6) ?? '0'));
   final String zone = (match.group(7) ?? 'GMT').toLowerCase();
-  Duration offset = Duration.zero;
+  Duration offset = .zero;
   if (zone.startsWith('+') || zone.startsWith('-')) {
     final int sign = zone.startsWith('-') ? -1 : 1;
     offset = Duration(hours: int.parse(zone.substring(1, 3)), minutes: int.parse(zone.substring(3, 5))) * sign;
