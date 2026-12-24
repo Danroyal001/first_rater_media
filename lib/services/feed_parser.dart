@@ -30,7 +30,7 @@ List<FeedStory> parseFeed(String text, FeedSource source, {required DateTime fet
     if (title.isEmpty || uri == null || (uri.scheme != 'https' && uri.scheme != 'http') || uri.host.isEmpty) continue;
     final String id = headlineIdFor(link);
     if (!seen.add(id)) continue;
-    final DateTime? published = parseFeedDate(entry.date);
+    final DateTime? published = parseFeedDate(entry.date)?.subtract(source.clockCorrection);
     stories.add((
       id: id,
       title: title.length > 300 ? '${title.substring(0, 299)}…' : title,

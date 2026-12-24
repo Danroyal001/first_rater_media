@@ -2,9 +2,6 @@
 // readers to the source, the footer and the legal pages.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:first_rater_media/components/info_screens.dart';
-import 'package:first_rater_media/components/list_screens.dart';
-import 'package:first_rater_media/components/site_chrome.dart';
 import 'package:first_rater_media/components/ui.dart';
 import 'package:first_rater_media/dartvel_client/dartvel_client.dart';
 

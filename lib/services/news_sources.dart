@@ -33,7 +33,7 @@ NewsCategory? categoryFromSlug(String slug) {
 
 /// One public RSS or Atom feed and the publisher behind it.
 class FeedSource {
-  const FeedSource({required this.id, required this.name, required this.category, required this.feedUrl, required this.homepage});
+  const FeedSource({required this.id, required this.name, required this.category, required this.feedUrl, required this.homepage, this.clockCorrection = Duration.zero});
 
   /// Short and URL-safe: `/source/premium-times`.
   final String id;
@@ -49,13 +49,18 @@ class FeedSource {
 
   /// The publisher's own site.
   final String homepage;
+
+  /// Taken off every date in the feed, for a feed that writes Nigerian time
+  /// but labels it +0000 (Punch does): its stories would read an hour old
+  /// the moment they are published, or be dated in the future.
+  final Duration clockCorrection;
 }
 
 /// Every feed the paper reads. Headlines, a short summary and a link only:
 /// the full story is always read on the publisher's own site.
 const List<FeedSource> feedSources = <FeedSource>[
   FeedSource(id: 'premium-times', name: 'Premium Times', category: NewsCategory.nigeria, feedUrl: 'https://www.premiumtimesng.com/feed', homepage: 'https://www.premiumtimesng.com'),
-  FeedSource(id: 'punch', name: 'Punch', category: NewsCategory.nigeria, feedUrl: 'https://rss.punchng.com/v1/category/latest_news', homepage: 'https://punchng.com'),
+  FeedSource(id: 'punch', name: 'Punch', category: NewsCategory.nigeria, feedUrl: 'https://rss.punchng.com/v1/category/latest_news', homepage: 'https://punchng.com', clockCorrection: Duration(hours: 1)),
   FeedSource(id: 'channels-tv', name: 'Channels TV', category: NewsCategory.nigeria, feedUrl: 'https://www.channelstv.com/feed/', homepage: 'https://www.channelstv.com'),
   FeedSource(id: 'vanguard', name: 'Vanguard', category: NewsCategory.nigeria, feedUrl: 'https://www.vanguardngr.com/feed/', homepage: 'https://www.vanguardngr.com'),
   FeedSource(id: 'bbc-world', name: 'BBC News', category: NewsCategory.world, feedUrl: 'https://feeds.bbci.co.uk/news/world/rss.xml', homepage: 'https://www.bbc.co.uk/news/world'),

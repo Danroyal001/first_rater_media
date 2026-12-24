@@ -105,6 +105,12 @@ void main() {
     expect(parseFeed(ahead, premiumTimes, fetchedAt: fetchedAt).single.publishedAt, fetchedAt);
   });
 
+  test("a feed that labels Nigerian time as +0000 is corrected by its source's clock correction", () {
+    const FeedSource punch = FeedSource(id: 'punch', name: 'Punch', category: NewsCategory.nigeria, feedUrl: 'https://rss.punchng.com/v1/category/latest_news', homepage: 'https://punchng.com', clockCorrection: Duration(hours: 1));
+    const String labelled = '<rss><channel><item><title>Punch story</title><link>https://punchng.com/a</link><pubDate>Thu, 24 Dec 2026 15:54:03 +0000</pubDate></item></channel></rss>';
+    expect(parseFeed(labelled, punch, fetchedAt: fetchedAt).single.publishedAt, DateTime.utc(2026, 12, 24, 14, 54, 3));
+  });
+
   test('something that is not a feed is a FormatException', () {
     expect(() => parseFeed('<html><body>Blocked</body></html>', premiumTimes, fetchedAt: fetchedAt), throwsFormatException);
     expect(() => parseFeed('not xml at all <', premiumTimes, fetchedAt: fetchedAt), throwsFormatException);
