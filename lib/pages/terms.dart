@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import '../dartvel_client/dartvel_client.dart';
-import '../components/info_screens.dart';
 
 @DVPage(
   title: 'Terms of use – First Rater Media',

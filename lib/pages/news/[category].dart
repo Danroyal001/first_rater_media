@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import '../../dartvel_client/dartvel_client.dart';
-import '../../components/list_screens.dart';
 
 @DVPage(
   title: 'News by section – First Rater Media',

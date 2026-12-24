@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import '../components/ui.dart';
 import '../dartvel_client/dartvel_client.dart';
 
 @DVFunctionalWidget()

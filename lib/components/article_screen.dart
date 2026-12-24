@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import '../dartvel_client/dartvel_client.dart';
 import '../services/headline_rules.dart';
 import '../services/news_sources.dart';
-import 'list_screens.dart';
 import 'ui.dart';
 
 @DVFunctionalWidget()
