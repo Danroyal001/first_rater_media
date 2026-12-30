@@ -85,11 +85,20 @@ Widget _siteFooter(BuildContext context) {
   return DVBox.list(<Widget>[
     const DVText('First Rater Media').fontFamily(displayFont).fontSize(26).color(palette.ink),
     const BodyText(text: 'Headlines and short summaries from each publisher’s public feed, updated every 15 minutes. Every story is theirs, and opens on their site.', size: 14, muted: true),
-    const DVBox.wrapLine(<Widget>[
-      RouteLink(label: 'About', to: DVRoutes.about, tooltip: 'What First Rater Media is and where its headlines come from', size: 14),
-      RouteLink(label: 'Privacy', to: DVRoutes.privacy, tooltip: 'What First Rater Media keeps about you', size: 14),
-      RouteLink(label: 'Terms of use', to: DVRoutes.terms, tooltip: 'The terms of using First Rater Media', size: 14),
-      OutLink(label: 'A SigmaDev Digital service', url: 'https://sigmadev.digital', tooltip: 'Who runs First Rater Media', size: 14, muted: true),
+    DVBox.wrapLine(<Widget>[
+      const RouteLink(label: 'About', to: DVRoutes.about, tooltip: 'What First Rater Media is and where its headlines come from', size: 14),
+      const RouteLink(label: 'Privacy', to: DVRoutes.privacy, tooltip: 'What First Rater Media keeps about you', size: 14),
+      const RouteLink(label: 'Terms of use', to: DVRoutes.terms, tooltip: 'The terms of using First Rater Media', size: 14),
+      // Owner, 30 Dec 2026: the copyright is the company's, and a real link
+      // (same tab) to the page of all our apps.
+      DVNavLink.external(
+        'https://tools.sigmadev.digital/',
+        target: DVLinkTarget.sameTab,
+        preview: DVLinkPreview.none,
+        semanticLabel: 'SigmaDev Digital Ltd: more apps',
+        padding: const EdgeInsets.symmetric(vertical: Space.md),
+        child: DVText('© ${DateTime.now().year} SigmaDev Digital Ltd').fontFamily(textFont).fontSize(14).color(palette.muted).tooltip('SigmaDev Digital Ltd: more apps'),
+      ),
     ], spacing: Space.xl, crossAlign: .center),
   ], spacing: Space.sm)
       .maxWidth(pageWidth)

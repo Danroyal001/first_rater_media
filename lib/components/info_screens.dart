@@ -25,7 +25,7 @@ Widget _aboutScreen(BuildContext context) => PageColumn(
         const SectionTitle(title: 'Saving stories'),
         const BodyText(text: 'Sign up with your email to save a story and come back to it later, on any device. That is all an account is for.'),
         const SectionTitle(title: 'Who runs it'),
-        const BodyText(text: 'SigmaDev Digital, in Nigeria. First Rater Media started in 2020 as a small Flutter app and is now a Dartvel web app. A publisher who wants its headlines left out, or anyone with a question, can write to info@sigmadev.digital.'),
+        const BodyText(text: 'SigmaDev Digital Ltd, in Nigeria. First Rater Media started in 2020 as a small Flutter app and is now a Dartvel web app. A publisher who wants its headlines left out, or anyone with a question, can write to info@sigmadev.digital.'),
       ],
     );
 
@@ -33,7 +33,7 @@ Widget _aboutScreen(BuildContext context) => PageColumn(
 Widget _privacyScreen(BuildContext context) => const PageColumn(
       maxWidth: 760,
       children: <Widget>[
-        PageTitle(kicker: 'Privacy', title: 'What we keep', lead: 'Last updated 24 December 2026. First Rater Media is run by SigmaDev Digital (business name BN 8969161, Nigeria). Reading the news needs no account and leaves nothing with us but what every web server sees.'),
+        PageTitle(kicker: 'Privacy', title: 'What we keep', lead: 'Last updated 30 December 2026. First Rater Media is run by SigmaDev Digital Ltd (RC 10022687, Nigeria). Reading the news needs no account and leaves nothing with us but what every web server sees.'),
         SectionTitle(title: 'Reading without an account'),
         BodyText(text: 'Like every website, our server sees your IP address and browser when it sends you a page. We keep no record of which stories you read or search for.'),
         SectionTitle(title: 'Your account'),
@@ -57,7 +57,7 @@ Widget _privacyScreen(BuildContext context) => const PageColumn(
 Widget _termsScreen(BuildContext context) => const PageColumn(
       maxWidth: 760,
       children: <Widget>[
-        PageTitle(kicker: 'Terms', title: 'Terms of use', lead: 'Last updated 24 December 2026. First Rater Media is a free service of SigmaDev Digital (business name BN 8969161, Nigeria).'),
+        PageTitle(kicker: 'Terms', title: 'Terms of use', lead: 'Last updated 30 December 2026. First Rater Media is a free service of SigmaDev Digital Ltd (RC 10022687, Nigeria).'),
         SectionTitle(title: 'The headlines are the publishers’'),
         BodyText(text: 'Every headline and summary comes from the named publisher’s public feed and belongs to that publisher. We show the headline, the publisher’s own short summary and a link to the full story on their site, with their name on every item. We do not copy articles. A publisher who would rather not appear can write to info@sigmadev.digital and we will remove its feed.'),
         SectionTitle(title: 'Accuracy'),
